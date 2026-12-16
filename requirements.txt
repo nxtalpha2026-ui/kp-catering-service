@@ -1,0 +1,6 @@
+# This project is built with Next.js and Node.js; it has no Python dependencies.
+# Installing this file with pip will not install or run the website.
+# Install the website dependencies from the project root with:
+#   npm ci
+# Start the local development server with:
+#   npm run dev
