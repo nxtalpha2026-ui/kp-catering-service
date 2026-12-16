@@ -15,9 +15,9 @@ export function verifyCredentials(user: string, pass: string): boolean {
   );
 }
 
-export function isAuthenticated(): boolean {
+export async function isAuthenticated(): Promise<boolean> {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
     return token === ADMIN_SECRET_TOKEN;
   } catch {

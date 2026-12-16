@@ -5,13 +5,14 @@ import { isAuthenticated } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     if (!isAuthenticated()) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
+    const { id } = await params;
     const body = await req.json();
-    const updated = updateGalleryItem(params.id, body);
+    const updated = updateGalleryItem(id, body);
     if (!updated) {
       return NextResponse.json({ error: 'Gallery item not found' }, { status: 404 });
     }
@@ -22,12 +23,13 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
   }
 }
 
-export async function DELETE(req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     if (!isAuthenticated()) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    const success = deleteGalleryItem(params.id);
+    const { id } = await params;
+    const success = deleteGalleryItem(id);
     if (!success) {
       return NextResponse.json({ error: 'Gallery item not found' }, { status: 404 });
     }
