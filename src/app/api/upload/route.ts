@@ -5,7 +5,7 @@ import { isAuthenticated } from '@/lib/auth';
 
 export async function POST(req: Request) {
   try {
-    if (!isAuthenticated()) {
+    if (!(await isAuthenticated())) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 

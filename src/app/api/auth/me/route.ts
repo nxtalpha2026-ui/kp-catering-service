@@ -4,7 +4,7 @@ import { isAuthenticated } from '@/lib/auth';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const authed = isAuthenticated();
+  const authed = await isAuthenticated();
   if (!authed) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
   }

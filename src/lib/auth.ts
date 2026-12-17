@@ -1,7 +1,5 @@
 import { cookies } from 'next/headers';
-
-const ADMIN_COOKIE_NAME = 'kp_admin_session';
-const ADMIN_SECRET_TOKEN = 'kp_catering_secret_admin_token_2026';
+import { ADMIN_COOKIE_NAME, ADMIN_SECRET_TOKEN } from './auth-constants';
 
 export const ADMIN_CREDENTIALS = {
   username: process.env.ADMIN_USERNAME || 'admin@kamalapriya.com',

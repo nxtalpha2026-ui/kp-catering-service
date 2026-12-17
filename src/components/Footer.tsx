@@ -140,6 +140,7 @@ export const Footer: React.FC<FooterProps> = ({ businessInfo }) => {
             </button>
             <Link
               href="/admin"
+              prefetch={false}
               className="flex items-center space-x-1.5 text-emerald-800 hover:text-emerald-950 font-bold transition-colors"
             >
               <Shield className="w-3.5 h-3.5" />

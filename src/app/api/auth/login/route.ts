@@ -19,7 +19,6 @@ export async function POST(req: Request) {
       secure: false, // Allow cookies on localhost and HTTP
       sameSite: 'lax',
       path: '/',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
     });
 
     return response;

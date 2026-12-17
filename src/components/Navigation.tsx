@@ -159,6 +159,7 @@ export const Navigation: React.FC<NavigationProps> = ({ businessInfo, onOpenBook
 
             <Link
               href="/admin"
+              prefetch={false}
               className="shrink-0 p-2 text-white/75 hover:text-blue-300 transition-colors"
               title="Admin Management Portal"
               aria-label="Admin Portal"
@@ -250,7 +251,7 @@ export const Navigation: React.FC<NavigationProps> = ({ businessInfo, onOpenBook
               <span>Chat on WhatsApp</span>
             </button>
             <div className="flex justify-between items-center pt-2 text-xs text-white/75">
-              <Link href="/admin" onClick={() => setMobileMenuOpen(false)} className="hover:text-blue-300">
+              <Link href="/admin" prefetch={false} onClick={() => setMobileMenuOpen(false)} className="hover:text-blue-300">
                 Admin Management Portal
               </Link>
               <span>Kathirkamam, Puducherry</span>
